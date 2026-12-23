@@ -1,0 +1,131 @@
+/* ===== 메인(홈) 전용 ===== */
+.home{height:100vh;overflow:hidden}
+.home .app{height:calc(100vh - 57px);flex:none}
+.panel{width:515px;flex:none;background:#fff;box-shadow:4px 4px 20px rgba(0,0,0,.2);z-index:3;position:relative;transition:margin-left .25s}
+.panel.closed{margin-left:-515px}
+.scroller{height:100%;overflow-y:auto;overflow-x:hidden}
+.searchrow{display:flex;gap:33px;padding:18px 18px 16px 16px}
+.search{flex:1;height:47px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;gap:12px;padding:0 10px;color:var(--muted)}
+.search input{border:0;outline:0;font:inherit;font-size:16px;letter-spacing:.8px;color:var(--ink);flex:1;background:none}
+.search input::placeholder{color:var(--muted)}
+.size{position:relative}
+.size>button{width:87px;height:41px;margin-top:3px;border:1px solid var(--blue);color:var(--blue);font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.size ul{position:absolute;right:0;top:48px;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.12);width:87px;z-index:6;display:none}
+.size.open ul{display:block}
+.size li button{width:100%;padding:8px 0;font-size:16px;color:var(--sub)}
+.size li button:hover,.size li button[aria-selected=true]{color:var(--blue);background:#f3f6fd}
+.hero{height:284px;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 23px;
+  background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(/assets/building.jpg) -28.3px -71.1px/110.68% 141.61% no-repeat #3a4452}
+.hero h1{margin:0;font-size:30px;font-weight:600;line-height:1.2}
+.hero p{font-size:14px;margin-top:6px;white-space:pre}
+.price{padding:22px 23px 0 26px;position:relative}
+.price .k{font-size:20px;color:#787878}
+.price .v{font-size:26px;font-weight:600;margin-top:7px}
+.acts{position:absolute;right:23px;top:21px;display:flex;gap:13px;color:#333}
+.acts button{width:28px;height:28px}
+.acts button[aria-pressed=true]{color:var(--blue)}
+.acts button[aria-pressed=true] path{fill:currentColor}
+.stats{margin:36px 23px 0 27px;font-size:15px;font-weight:500;color:var(--sub)}
+.stats div{display:flex;justify-content:space-between;line-height:18px;margin-bottom:11px}
+.divider{height:2px;background:#e5e5e5;margin-top:23px}
+.ai{padding:25px 26px 0 29px}
+.ai .t{font-size:23px;font-weight:600}
+.ai .r{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.ai .r b{font-size:37px;font-weight:800;color:var(--blue)}
+.ai .r span{font-size:23px;font-weight:600}
+.tabs{display:flex;padding:27px 26px 0;gap:0;justify-content:space-between}
+.tabs button{font-size:18px;color:var(--sub);padding:0 0 15px;position:relative;min-width:56px}
+.tabs button:first-child{width:93.5px}
+.tabs button[aria-selected=true]{color:var(--blue)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}
+.chart{position:relative;margin:33px 0 40px 41px;width:433px;height:239px}
+.chart svg{position:absolute;inset:0;overflow:visible}
+.chart text{font-family:inherit}
+.tip{position:absolute;left:118px;top:0;width:154px;height:85px;background:#1a1a1a;border-radius:5px;padding:11px;font-size:14px;font-weight:500;letter-spacing:-.56px;line-height:20px}
+.tip b{display:block;color:#fff;font-size:15px;font-weight:600;margin-bottom:7px}
+.tip .a{color:var(--blue)}.tip .s{color:var(--sub)}
+.fold{position:absolute;left:100%;top:537px;width:33px;height:65px;background:#fff;border-radius:0 6px 6px 0;box-shadow:4px 4px 10px rgba(0,0,0,.12);display:grid;place-items:center;color:#333}
+.panel.closed .fold svg{transform:rotate(180deg)}
+
+.map{flex:1;position:relative;overflow:hidden;
+  background:#eef0f2 url(/assets/map.jpg) -1261px -87px/2822px 1357px no-repeat}
+.pin{position:absolute;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:14px 14px 0;height:77px;display:grid;grid-template-columns:auto auto;column-gap:22px;row-gap:12px;align-content:start;cursor:pointer;transition:transform .15s}
+.pin::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#fff}
+.pin:hover,.pin:focus-visible{transform:translateY(-3px);z-index:2}
+.pin .n{font-size:16px;letter-spacing:-.64px;color:#333}
+.pin .c{font-size:13px;letter-spacing:-.52px;color:var(--sub);justify-self:end;align-self:center}
+.pin .p{font-size:19px;font-weight:700;letter-spacing:-.76px;color:#333}
+.pin .d{font-size:19px;font-weight:600;color:var(--red);justify-self:end}
+.ctrl{position:absolute;right:20px;bottom:215px;display:flex;flex-direction:column;gap:10px}
+.ctrl button{width:48px;height:48px;background:#fff;border-radius:5px;box-shadow:0 4px 7.5px rgba(0,0,0,.25);display:grid;place-items:center;color:#333}
+.bot{position:absolute;right:26px;bottom:47px;width:96px;height:96px;border-radius:11px;background:linear-gradient(var(--blue),var(--blue-d));box-shadow:2px 4px 4.5px rgba(0,0,0,.2);display:grid;place-items:center}
+
+@media (max-width:900px){
+  .home{height:auto;overflow:visible}
+  .home .app{height:auto}
+  .panel{width:100%;box-shadow:none}
+  .panel.closed{margin-left:0}
+  .fold{display:none}
+  .searchrow{gap:12px}
+  .chart{transform-origin:0 0;margin-left:16px}
+  .map{height:720px;flex:none}
+  .ctrl{bottom:140px}
+  .bot{bottom:24px}
+}
+
+/* 글자가 줄바꿈되지 않게 */
+.pin span,.tip p,.stats span,.hero h1{white-space:nowrap}
+
+/* ===== 단지 상세 요약 (요약 B) ===== */
+.detail{position:relative;padding:29px 34px 0}
+.detail ul{list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--sub);line-height:18px}
+.detail li+li{margin-top:8px}
+.detail .more{position:absolute;right:46px;top:51px;font-size:15px;font-weight:500;color:var(--sub)}
+.detail .more:hover{color:var(--blue)}
+.listings{display:block;width:450px;max-width:calc(100% - 52px);height:66px;margin:35px auto 0;border-radius:6px;background:#2f6bee;color:#fff;font-size:21px;font-weight:600}
+.listings:hover{background:#2559cc}
+#sumDetail .divider{margin-top:19px}
+.fold{border:1px solid var(--line);border-left:0}
+
+/* ===== 챗봇 버튼 알림 점 ===== */
+.bot{position:absolute}
+.bot .dot{position:absolute;right:15px;top:12px;width:12px;height:12px;border-radius:50%;background:#e6c025}
+.bot[hidden],.ctrl[hidden]{display:none}
+
+/* ===== AI 챗봇 패널 ===== */
+.chat{position:absolute;right:0;top:0;bottom:0;width:517px;max-width:100%;background:#fff;box-shadow:-3px 6px 20px rgba(0,0,0,.2);z-index:6;display:flex;flex-direction:column;animation:chatIn .22s ease-out}
+.chat[hidden]{display:none}
+@keyframes chatIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.chat-hd{height:72px;flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 12px}
+.chat-hd button,.chat-hd a{width:40px;height:40px;display:grid;place-items:center;color:#333;border-radius:8px}
+.chat-hd a{justify-self:end}
+.chat-hd button:hover,.chat-hd a:hover{background:#f3f6fd}
+.chat-hd h2{margin:0;text-align:center;font-size:20px;font-weight:400;letter-spacing:-.8px;color:#000}
+.chat-log{flex:1;overflow-y:auto;padding:35px 26px 24px 35px;font-size:18px;line-height:28px;color:#333}
+.chat-log .me{margin:0 0 37px auto;max-width:200px;width:fit-content}
+.chat-log .me.new{max-width:300px;background:#f1f5fe;border-radius:14px 14px 4px 14px;padding:8px 14px}
+.ai-msg{margin-bottom:34px}
+.ai-msg b{font-weight:700}
+.ai-msg h3{margin:28px 0 12px;font-size:18px;font-weight:700}
+.ai-msg ul{margin:0;padding:0 0 0 15px;list-style:none}
+.ai-msg li{position:relative;max-width:406px;margin-bottom:26px}
+.ai-msg li::before{content:"";position:absolute;left:-15px;top:12px;width:5px;height:5px;border-radius:50%;background:#1f1f1f}
+.ai-msg li b{font-weight:600}
+.c-link{font-size:18px;line-height:18px;color:#2f6bee;text-decoration:underline;text-underline-offset:4px;margin-left:15px}
+.ai-msg.typing p{color:var(--muted)}
+.chat-ft{flex:none;padding:0 26px 21px 41px;text-align:center}
+.when{font-size:15px;color:var(--sub);line-height:15px;margin-bottom:19px}
+.chat-in{height:62px;border:1px solid #2f6bee;border-radius:41px;display:flex;align-items:center;padding:0 12px 0 28px;gap:10px;background:#fff}
+.chat-in input{flex:1;border:0;outline:0;font:inherit;font-size:18px;color:#333;background:none}
+.chat-in input::placeholder{color:#333}
+.chat-in button{width:37px;height:37px;border-radius:50%;background:#2f6bee;display:grid;place-items:center;flex:none}
+.chat-in button svg{width:24px;height:24px}
+.chat-in:focus-within{box-shadow:0 0 0 3px rgba(47,107,238,.18)}
+.disc{font-size:15px;color:var(--sub);line-height:15px;margin-top:15px}
+
+@media (max-width:900px){
+  .chat{position:fixed;top:0;z-index:20}
+  .chat-log{padding:24px 18px}
+  .chat-ft{padding:0 16px 16px}
+  .disc{font-size:13px}
+}

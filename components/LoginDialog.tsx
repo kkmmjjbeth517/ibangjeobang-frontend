@@ -7,7 +7,7 @@ import Icon from "./Icon";
 import { login } from "@/lib/auth";
 
 /** 로그인 팝업. 로그인 버튼을 누르거나 Enter를 치면 로그인합니다. */
-export default function LoginDialog({ onClose }: { onClose: () => void }) {
+export default function LoginDialog({ reason: guide, onClose }: { reason?: string; onClose: () => void }) {
   const { setUser, notice } = useApp();
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -39,11 +39,12 @@ export default function LoginDialog({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <dialog id="login-dialog" ref={dialog} aria-labelledby="login-title" onClose={onClose}>
+    <dialog id="login-dialog" ref={dialog} aria-labelledby="login-title" aria-describedby={guide ? "login-reason" : undefined} onClose={onClose}>
       <div className="login-head">
         <h2 id="login-title">로그인</h2>
         <button type="button" aria-label="닫기" onClick={() => dialog.current?.close()}><Icon name="x" size={30} /></button>
       </div>
+      {guide && <p id="login-reason" className="login-reason">{guide}</p>}
       <form onSubmit={submit} onChange={() => setError("")} noValidate>
         <div className="login-fields">
           <input className="field" name="id" placeholder="아이디" aria-label="아이디" autoComplete="username" autoCapitalize="none" />

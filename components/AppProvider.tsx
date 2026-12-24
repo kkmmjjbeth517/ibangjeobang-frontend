@@ -9,13 +9,18 @@ import { createBrowserStore } from "@/lib/browserStore";
 import { initialConsultations, isConsultation, respond, type Consultation } from "@/lib/consultations";
 import { findHome, homeHref } from "@/lib/homes";
 
+// 예시 북마크 3개와 예시 상담 2개를 처음부터 보여 줍니다. false로 바꾸면 예시가 사라져 빈 화면을 확인할 수 있습니다.
+const SHOW_SAMPLES = true;
+
+// 백엔드의 북마크·기록 API가 생기면 아래 두 저장소를 API 호출로 바꾸면 됩니다.
 const bookmarkStore = createBrowserStore<string>(
-  "ibjb.favorites", () => localStorage, ["mapo", "helio", "eunma"],
+  "ibjb.favorites", () => localStorage, SHOW_SAMPLES ? ["mapo", "helio", "eunma"] : [],
   (value): value is string => typeof value === "string" && !!findHome(value), true,
 );
 const consultationStore = createBrowserStore<Consultation>(
-  "ibjb.consultations", () => sessionStorage, initialConsultations, isConsultation, false,
+  "ibjb.consultations", () => sessionStorage, SHOW_SAMPLES ? initialConsultations : [], isConsultation, false,
 );
+const noBookmarks: string[] = [];
 const storageBlocked = "브라우저 저장이 차단되어 새로고침하면 변경 내용이 사라질 수 있습니다.";
 
 /** 홈 화면에 "이 단지를 보여 줘"라고 요청한 기록. 같은 단지를 다시 눌러도 반응하도록 번호를 붙입니다. */
@@ -28,7 +33,9 @@ type AppState = {
   /** 로그인한 사용자. 로그인 전이면 null, 처음 열 때 백엔드에 확인하는 동안은 undefined */
   user: User | null | undefined;
   setUser: (user: User | null) => void;
-  openLogin: () => void;
+  /** 로그인 팝업을 엽니다. reason은 팝업에 보여 줄 안내 문구입니다. */
+  openLogin: (reason?: string) => void;
+  /** 내 북마크. 로그인 전에는 비어 있습니다. */
   savedIds: string[];
   toggleSave: (id: string) => void;
   consultations: Consultation[];
@@ -59,7 +66,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState<string | null>(null);
   const [popup, setPopup] = useState<{ title: string; body: ReactNode } | null>(null);
   const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [loginOpen, setLoginOpen] = useState(false);
+  const [login, setLogin] = useState<{ reason?: string } | null>(null); // null이면 로그인 팝업이 닫힌 상태
   const [activeChoice, setActive] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
   const [unread, setUnread] = useState(false);
@@ -67,7 +74,8 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number | undefined>(undefined);
   const dialog = useRef<HTMLDialogElement>(null);
 
-  const savedIds = bookmarkStore.useItems();
+  const storedIds = bookmarkStore.useItems();
+  const savedIds = user ? storedIds : noBookmarks;
   const consultations = consultationStore.useItems();
   const active = activeChoice ?? consultations.length - 1;
 
@@ -88,6 +96,8 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   }, [popup]);
 
   function toggleSave(id: string) {
+    if (user === undefined) return notice("로그인 상태를 확인하고 있습니다. 잠시 후 다시 눌러 주세요.");
+    if (!user) return setLogin({ reason: "로그인이 필요해요. 로그인하면 북마크를 저장할 수 있어요." });
     const adding = !savedIds.includes(id);
     const stored = bookmarkStore.save(adding ? [...savedIds, id] : savedIds.filter((item) => item !== id));
     if (!stored) notice(storageBlocked);
@@ -126,7 +136,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         openPopup: (title, body) => setPopup({ title, body }),
         closePopup: () => dialog.current?.close(),
         user, setUser,
-        openLogin: () => setLoginOpen(true),
+        openLogin: (reason) => setLogin({ reason }),
       }}
     >
       {children}
@@ -139,7 +149,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         </div>
         <div id="popup-body">{popup?.body}</div>
       </dialog>
-      {loginOpen && <LoginDialog onClose={() => setLoginOpen(false)} />}
+      {login && <LoginDialog reason={login.reason} onClose={() => setLogin(null)} />}
       <div id="status" role="status" hidden={!message}>{message}</div>
     </AppContext>
   );

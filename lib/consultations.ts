@@ -1,35 +1,18 @@
 import { addressOf, findHome, formatPrice, homes, searchHomes } from "./homes";
+import { sampleRecommendations, type Recommendation } from "./recommendations";
 
-export type Turn = { q: string; a: string; ids: string[]; report?: boolean; eunma?: boolean };
+export type Turn = {
+  q: string;
+  a: string;
+  ids: string[];
+  report?: boolean;
+  eunma?: boolean;
+  /** 이 질문에 AI가 추천한 단지. 적합도는 질문마다 달라서 답변과 함께 보관합니다. */
+  recommendations?: Recommendation[];
+};
 export type Consultation = { title: string; date: string; turns: Turn[] };
 
-export const recommendations: { id: string; score: string; price: string; reasons: [title: string, text: string][] }[] = [
-  {
-    id: "mapo", score: "98", price: "18억 5,000만원",
-    reasons: [
-      ["한서초 초품아 단지", "단지 내 전용 보행육교 및 차량통제 안심등굣길 구비로 초등 저학년 최적."],
-      ["더블 역세권", "2호선 아현역(도보 5분), 5호선 애오개역(도보 6분), 여의도역 대중교통 12분."],
-      ["커뮤니티 및 상권", "대단지 피트니스, 독서실 완비 및 아현시장/이마트 마포점 인접."],
-    ],
-  },
-  {
-    id: "helio", score: "94", price: "17억 9,000만원",
-    reasons: [
-      ["대단지 생활권", "단지 내 산책로와 어린이 놀이터, 커뮤니티 시설을 함께 이용할 수 있습니다."],
-      ["교통 접근성", "8호선 송파역과 인접해 잠실·강남 방면 이동이 편리합니다."],
-      ["학교 및 상권", "단지 내 초등학교와 대형 상가가 가까워 생활 편의성이 높습니다."],
-    ],
-  },
-  {
-    id: "eunma", score: "91", price: "18억 2,000만원",
-    reasons: [
-      ["교육 환경", "대치동 학원가와 학교가 가까운 단지입니다."],
-      ["교통 접근성", "3호선 대치역과 학여울역을 이용할 수 있습니다."],
-      ["재건축 고려사항", "사업 진행 단계와 추가 분담금 여부를 함께 확인하세요."],
-    ],
-  },
-];
-const recommendationIds = recommendations.map((item) => item.id);
+const recommendationIds = sampleRecommendations.map((item) => item.id);
 
 export const initialConsultations: Consultation[] = [
   {
@@ -41,6 +24,7 @@ export const initialConsultations: Consultation[] = [
         a: "마포구 아현·공덕 생활권 및 신수·대흥동 일대 총 42개 단지 중, 초등통학 안정성(통학로 보행로 확보)과 \n5호선/공항철도 기반 여의도 15분 도달성을 충족하는 단지 3곳을 최종 매칭하였습니다. 현 기준 실거래가 \n및 6개월 예측 시세를 종합 브리핑합니다.",
         ids: recommendationIds,
         report: true,
+        recommendations: sampleRecommendations,
       },
     ],
   },
@@ -67,7 +51,8 @@ export function isConsultation(value: unknown): value is Consultation {
     item.turns.every(
       (turn) =>
         turn && typeof turn.q === "string" && typeof turn.a === "string" &&
-        Array.isArray(turn.ids) && turn.ids.every((id) => !!findHome(id)),
+        Array.isArray(turn.ids) && turn.ids.every((id) => !!findHome(id)) &&
+        (!turn.report || Array.isArray(turn.recommendations)),
     )
   );
 }
@@ -78,7 +63,7 @@ export function respond(question: string): Turn {
     (home) => question.includes(home.name) || home.district.split(" ").some((part) => question.includes(part)),
   );
   if (question.includes("추천") && !matches.length) {
-    return { q: question, a: "예시 추천 단지 3곳입니다. 대화 기록에서 추천 사유와 실거래가를 비교해 보세요.", ids: recommendationIds, report: true };
+    return { q: question, a: "예시 추천 단지 3곳입니다. 대화 기록에서 추천 사유와 실거래가를 비교해 보세요.", ids: recommendationIds, report: true, recommendations: sampleRecommendations };
   }
   const options = matches.length ? matches : searchHomes(question);
   if (!options.length) {

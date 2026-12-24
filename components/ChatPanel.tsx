@@ -7,7 +7,7 @@ import { useApp } from "./AppProvider";
 import Icon from "./Icon";
 
 export default function ChatPanel({ onClose }: { onClose: () => void }) {
-  const { active, ask, consultations, notice, setActive, setSelected, setUnread } = useApp();
+  const { active, ask, consultations, notice, openLogin, user, setActive, setSelected, setUnread } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const head = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         <button type="button" id="chat-menu" aria-label="대화 메뉴" aria-expanded={menuOpen} aria-controls="threads" onClick={() => setMenuOpen(!menuOpen)}><Icon name="menu" size={24} /></button>
         <div id="threads" hidden={!menuOpen}>
           <button type="button" onClick={() => openConsultation(-1)}>+ 새 대화</button>
-          <Link href="/history">대화 기록 전체 보기</Link>
+          <Link href="/history" onClick={() => { if (user === null) openLogin("로그인이 필요해요. 로그인하면 내 상담 기록을 볼 수 있어요."); }}>대화 기록 전체 보기</Link>
           {consultations.map((item, i) => (
             <button type="button" key={i} aria-current={i === active || undefined} onClick={() => openConsultation(i)}>{item.title}</button>
           )).reverse()}

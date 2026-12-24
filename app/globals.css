@@ -82,13 +82,13 @@ main > section { position: absolute; inset: 0; }
 .map-tools button:disabled { opacity: 1; color: #b5b5b5; }
 
 #launch {
-  position: absolute; right: 26px; bottom: 47px; width: 96px; height: 96px; display: grid; place-items: center;
+  position: absolute; right: 26px; bottom: 47px; width: 80px; height: 80px; display: grid; place-items: center;
   border-radius: 11px; background: linear-gradient(180deg, #2e6bee 0%, #2c51a1 100%);
   box-shadow: 2px 4px 9px rgba(0, 0, 0, .2); z-index: 3;
 }
-#launch svg { stroke: none; }
+#launch svg { width: 27px; height: 35px; stroke: none; }
 #launch:hover { filter: brightness(1.08); }
-.unread-dot { position: absolute; top: 12px; right: 11px; width: 12px; height: 12px; border-radius: 50%; background: #e6c025; animation: blink 1.2s ease-in-out infinite; }
+.unread-dot { position: absolute; top: 13px; right: 13px; width: 9px; height: 9px; border-radius: 50%; background: #e6c025; animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 
 /* 단지 정보 패널 */
@@ -320,7 +320,7 @@ main:has(> #signup) { inset: 0; }
 .signup-form { width: 100%; max-width: 521px; margin: 43px auto 0; }
 .signup-fields { display: grid; gap: 15px; margin-top: 30px; }
 .signup-field { display: grid; gap: 12px; }
-.signup-field label { display: flex; gap: 12px; font-size: 21px; line-height: 25px; }
+.signup-field label { display: flex; gap: 12px; font-size: 18px; line-height: 22px; }
 .required { color: #eb2525; }
 .login-submit, .signup-submit { display: block; width: 100%; height: 65px; border-radius: 10px; background: #2f6bee; color: #fff; font-size: 21px; line-height: 25px; font-weight: 500; }
 .login-submit:hover, .signup-submit:hover { background: #2558c9; }
@@ -431,3 +431,22 @@ main:has(> #signup) { inset: 0; }
 .marker .m-rate.expensive, #insight strong.expensive { color: #e83131; }
 .marker .m-rate.same { color: var(--gray); }
 .match-side { width: 420px; max-width: 100%; }
+/* 북마크 · 기록: 빈 화면과 로그인 안내, AI 예상 시세 문구 */
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 160px 24px 0; text-align: center; letter-spacing: -.04em; }
+@media (min-width: 831px) { #bookmarks:has(.empty-state), #history:has(.empty-state) { padding-left: 0; padding-right: 0; } }
+.empty-state h2 { font-size: 24px; line-height: 29px; font-weight: 600; }
+.empty-state p { margin-top: 12px; font-size: 18px; line-height: 26px; color: var(--gray); }
+.empty-state .primary { height: 46px; margin-top: 28px; padding: 0 30px; font-size: 18px; line-height: 21px; }
+.login-reason { margin-top: 14px; font-size: 16px; line-height: 22px; letter-spacing: -.04em; color: var(--gray); }
+.login-reason + form .login-fields { margin-top: 22px; }
+.ai-diff { font-weight: 600; }
+.ai-diff.cheap { color: var(--blue); }
+.ai-diff.expensive { color: #e83131; }
+@media (max-width: 830px) {
+  .empty-state { padding-top: 90px; }
+  .empty-state h2 { font-size: 20px; line-height: 26px; }
+  .empty-state p { font-size: 16px; line-height: 24px; }
+}
+/* 회원가입: 입력 칸 높이 줄이기 */
+.signup-field .field { height: 52px; }
+.signup-submit { height: 52px; font-size: 19px; }

@@ -2,37 +2,40 @@
 
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
 import { CustomOverlayMap, Map } from "react-kakao-maps-sdk";
+import { useApp } from "../AppProvider";
 import MapTools from "./MapTools";
 import Marker from "./Marker";
 import { LEFT_PANEL, MOBILE_MAX, RIGHT_PANEL, type MapProps } from "./types";
-import { homes } from "@/lib/homes";
-import { requestHomesInBounds } from "@/lib/mapApi";
-
+import { requestHomesInBounds, useMapHomes } from "@/lib/mapApi";
 
 // 처음 화면은 피그마 시안처럼 강동역 일대를 보여줍니다. level은 숫자가 작을수록 확대입니다.
 const START = { lat: 37.5365, lng: 127.1345 };
 const START_LEVEL = 4;
 const MAX_LEVEL = 9;
-function sendBounds(map: kakao.maps.Map) {
-  const bounds = map.getBounds();
-  const sw = bounds.getSouthWest();
-  const ne = bounds.getNorthEast();
-  requestHomesInBounds(
-    { swLat: sw.getLat(), swLng: sw.getLng(), neLat: ne.getLat(), neLng: ne.getLng(), level: map.getLevel() },
-    (data) => console.log("백엔드 응답", data),
-  );
-}
 
 export default function KakaoMap({ target, focusKey, leftOpen, rightOpen, onSelect }: MapProps) {
+  const { notice } = useApp();
+  const homes = useMapHomes();
   const [map, setMap] = useState<kakao.maps.Map | null>(null);
   const [level, setLevel] = useState(START_LEVEL);
+
+  // 지금 보이는 지도 영역의 단지를 백엔드에 요청합니다. 받은 목록은 useMapHomes()로 들어옵니다.
+  const sendBounds = useCallback((current: kakao.maps.Map) => {
+    const bounds = current.getBounds();
+    const sw = bounds.getSouthWest();
+    const ne = bounds.getNorthEast();
+    requestHomesInBounds(
+      { swLat: sw.getLat(), swLng: sw.getLng(), neLat: ne.getLat(), neLng: ne.getLng(), level: current.getLevel() },
+      () => notice("아파트 목록을 불러오지 못했습니다. 잠시 후 지도를 다시 움직여 주세요."),
+    );
+  }, [notice]);
 
   const handleCreate = useCallback((created: kakao.maps.Map) => {
     // react-kakao-maps-sdk 1.2.2는 maxLevel과 minLevel 속성이 서로 바뀌어 있어 직접 설정합니다.
     created.setMaxLevel(MAX_LEVEL);
     setMap(created);
     sendBounds(created);
-  }, []);
+  }, [sendBounds]);
 
   // 패널이 지도를 덮고 있으므로, 실제로 보이는 영역의 가운데에 위치가 오도록 보정합니다.
   function centerOn(created: kakao.maps.Map, position: { lat: number; lng: number }) {

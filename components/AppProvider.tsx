@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Icon from "./Icon";
+import LoginDialog from "./LoginDialog";
+import { fetchUser, type User } from "@/lib/auth";
 import { createBrowserStore } from "@/lib/browserStore";
 import { initialConsultations, isConsultation, respond, type Consultation } from "@/lib/consultations";
 import { findHome, homeHref } from "@/lib/homes";
@@ -22,6 +24,11 @@ type HomeRequest = { seq: number; id: string | null; keepChat: boolean };
 type AppState = {
   notice: (message: string) => void;
   openPopup: (title: string, body: ReactNode) => void;
+  closePopup: () => void;
+  /** 로그인한 사용자. 로그인 전이면 null, 처음 열 때 백엔드에 확인하는 동안은 undefined */
+  user: User | null | undefined;
+  setUser: (user: User | null) => void;
+  openLogin: () => void;
   savedIds: string[];
   toggleSave: (id: string) => void;
   consultations: Consultation[];
@@ -51,6 +58,8 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [message, setMessage] = useState<string | null>(null);
   const [popup, setPopup] = useState<{ title: string; body: ReactNode } | null>(null);
+  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [activeChoice, setActive] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
   const [unread, setUnread] = useState(false);
@@ -66,6 +75,12 @@ export default function AppProvider({ children }: { children: ReactNode }) {
     window.clearTimeout(timer.current);
     setMessage(text);
     timer.current = window.setTimeout(() => setMessage(null), 3000);
+  }, []);
+
+  // 처음 열거나 새로고침하면, 로그인되어 있는지 백엔드에 한 번 물어봅니다.
+  useEffect(() => {
+    const settle = (found: User | null) => setUser((now) => (now === undefined ? found : now)); // 그사이 로그인했다면 그대로 둡니다.
+    fetchUser().then(settle, () => settle(null));
   }, []);
 
   useEffect(() => {
@@ -109,6 +124,9 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         notice, savedIds, toggleSave, consultations, active, setActive, selected, setSelected,
         ask, unread, setUnread, homeRequest, openHome,
         openPopup: (title, body) => setPopup({ title, body }),
+        closePopup: () => dialog.current?.close(),
+        user, setUser,
+        openLogin: () => setLoginOpen(true),
       }}
     >
       {children}
@@ -121,6 +139,7 @@ export default function AppProvider({ children }: { children: ReactNode }) {
         </div>
         <div id="popup-body">{popup?.body}</div>
       </dialog>
+      {loginOpen && <LoginDialog onClose={() => setLoginOpen(false)} />}
       <div id="status" role="status" hidden={!message}>{message}</div>
     </AppContext>
   );

@@ -36,6 +36,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .brand img { display: block; }
 .login { position: absolute; right: 31px; top: 18px; font-size: 18px; line-height: 21px; font-weight: 500; letter-spacing: -.04em; color: var(--gray); }
 .login:hover { color: var(--blue); }
+.user { position: absolute; right: 24px; top: 12px; display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 21px; letter-spacing: -.04em; color: var(--gray); }
+.user:hover { color: var(--blue); }
 .sidebar { position: fixed; top: var(--top); left: 0; bottom: 0; width: var(--rail); border-right: 1px solid var(--line); background: #fff; z-index: 9; }
 .sidebar a { display: flex; flex-direction: column; align-items: center; gap: 7px; height: 75px; margin-bottom: 10px; padding-top: 18px; color: #3c3c3c; font-size: 15px; line-height: 18px; font-weight: 500; }
 .sidebar a[href="/bookmarks"] .i20 { stroke-width: 2.8; } /* 28px 아이콘을 20px로 축소해도 선 두께 2px 유지 */
@@ -114,7 +116,7 @@ main > section { position: absolute; inset: 0; }
 .hero h1 { font-size: 30px; line-height: 36px; font-weight: 600; }
 .hero p { font-size: 14px; line-height: 17px; }
 
-.facts { position: relative; padding: 23px 22px 22px 26px; }
+.facts { position: relative; padding: 23px 22px 19px 26px; }
 .actions { position: absolute; top: 22px; left: 424px; display: flex; gap: 13px; color: var(--gray); }
 .actions button { display: block; width: 28px; height: 28px; }
 .actions button:hover { color: var(--blue); }
@@ -122,8 +124,8 @@ main > section { position: absolute; inset: 0; }
 #save[aria-pressed="true"] svg { fill: var(--blue); }
 .price-title { font-size: 20px; line-height: 24px; color: #787878; }
 .price { margin-top: 7px; font-size: 26px; line-height: 31px; font-weight: 600; color: #3c3c3c; }
-.pair { display: flex; justify-content: space-between; margin: 11px 0 0 1px; font-size: 15px; line-height: 18px; font-weight: 500; color: var(--gray); }
-.price + .pair { margin-top: 32px; }
+.pair { display: flex; justify-content: space-between; margin: 7px 0 0 1px; font-size: 15px; line-height: 18px; font-weight: 500; color: var(--gray); }
+.price + .pair { margin-top: 26px; }
 .specs { padding: 5px 0 0 8px; font-size: 15px; line-height: 18px; font-weight: 500; color: var(--gray); }
 .specs p + p { margin-top: 8px; }
 #more { position: absolute; left: 401px; top: 50px; font-size: 15px; line-height: 18px; font-weight: 500; color: var(--gray); }
@@ -131,36 +133,40 @@ main > section { position: absolute; inset: 0; }
 .listing-button { display: block; width: 450px; height: 66px; margin-top: 34px; border-radius: 6px; background: #2f6bee; color: #fff; font-size: 21px; line-height: 25px; font-weight: 600; }
 .listing-button:hover, .primary:hover { background: #2558c9; }
 
-.analysis { border-top: 2px solid #e5e5e5; padding: 30px 0 48px; }
-.analysis.compact { padding-top: 17px; }
-#insight { margin: 0 0 29px 29px; font-size: 23px; line-height: 27px; font-weight: 600; color: var(--ink); }
-#insight strong { display: inline-block; margin: 6px 7px 0 -1px; font-size: 37px; line-height: 44px; font-weight: 800; color: var(--blue); }
-.periods { position: relative; height: 38px; }
-.periods button { position: absolute; top: 0; padding-bottom: 15px; border-bottom: 2px solid transparent; font-size: 18px; line-height: 21px; color: var(--gray); white-space: nowrap; }
-.periods button:nth-child(1) { left: 26px; width: 94px; text-align: center; }
-.periods button:nth-child(2) { left: 166px; }
-.periods button:nth-child(3) { left: 297px; }
-.periods button:nth-child(4) { left: 421px; }
-.periods button:hover { color: var(--blue); }
-.periods button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.analysis { border-top: 1px solid #e5e5e5; padding: 23px 0 48px; }
+.analysis.compact { padding-top: 20px; }
+#insight { margin: 0 0 23px 26px; font-size: 23px; line-height: 27px; font-weight: 600; color: var(--ink); }
+#insight strong { display: inline-block; margin: 6px 7px 0 0; font-size: 37px; line-height: 44px; font-weight: 800; color: var(--blue); }
 
-.chart { position: relative; width: 433px; height: 239px; margin: 32px 0 0 41px; letter-spacing: -.04em; }
-.chart .y, .chart .x { position: absolute; font-size: 16px; line-height: 19px; }
-.chart .y { left: 0; color: #000; }
-.chart .x { top: 220px; color: var(--gray); }
-.legend-title { position: absolute; left: 336px; top: 35px; font-size: 14px; line-height: 17px; color: #868686; white-space: nowrap; }
-.legend-a, .legend-b { position: absolute; left: 318px; font-size: 14px; line-height: 17px; font-weight: 500; white-space: nowrap; max-width: 115px; overflow: hidden; text-overflow: ellipsis; }
-.legend-a { top: 68px; color: var(--blue); }
-.legend-b { top: 90px; color: var(--gray); }
-.plot { position: absolute; left: 60px; top: 67px; width: 249px; height: 125px; overflow: visible; stroke-width: 1; }
+/* 시세 그래프: 가로선 위치는 lib/chart.ts의 axis와 같습니다. */
+.chart { position: relative; width: 480px; height: 217px; margin-left: 22px; letter-spacing: -.04em; }
+.chart .y, .chart .x { position: absolute; font-size: 16px; line-height: 19px; color: var(--gray); white-space: nowrap; }
+.chart .y { left: 0; width: 41px; text-align: right; transform: translateY(-10px); }
+.chart .x { top: 198px; }
+.legend-title { position: absolute; left: 372px; top: 25px; font-size: 14px; line-height: 17px; color: #868686; white-space: nowrap; }
+.legend-a, .legend-b { position: absolute; left: 373px; max-width: 107px; font-size: 14px; line-height: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend-a { top: 55px; color: var(--blue); }
+.legend-b { top: 78px; color: var(--gray); }
+.plot { position: absolute; left: 0; top: 0; width: 480px; height: 217px; overflow: visible; stroke-width: 1; pointer-events: none; }
 /* 피그마 154×85px를 최소 크기로 두고, 글자가 길면 내용에 맞춰 늘어납니다. */
-.tooltip { position: absolute; top: 0; left: 118px; width: max-content; min-width: 154px; max-width: 100%; min-height: 85px; padding: 11px 14px 12px 11px; border-radius: 5px; background: #1a1a1a; pointer-events: none; z-index: 1; }
+.tooltip { position: absolute; top: 0; left: 132px; width: max-content; min-width: 154px; max-width: 100%; min-height: 85px; padding: 11px 14px 10px 11px; border-radius: 5px; background: #1a1a1a; pointer-events: none; z-index: 1; }
 .tooltip b { display: block; font-size: 15px; line-height: 18px; font-weight: 600; color: #fff; }
 .tooltip span { display: block; font-size: 14px; line-height: 17px; font-weight: 500; overflow-wrap: anywhere; }
 #tip-a { margin-top: 9px; color: var(--blue); }
 #tip-b { margin-top: 3px; color: var(--gray); }
-#point { position: absolute; left: 60px; top: 60px; width: 249px; height: 140px; margin: 0; opacity: 0; cursor: crosshair; }
+#point { position: absolute; left: 65px; top: 30px; width: 305px; height: 155px; margin: 0; opacity: 0; cursor: crosshair; }
 .chart:has(#point:focus-visible) .plot { outline: 2px solid #7fa3f5; outline-offset: 4px; }
+
+.periods { display: grid; grid-template-columns: 1fr 163px 1fr; width: 487px; height: 52px; margin: 20px 0 0 14px; padding: 6px; border-radius: 10px; background: #f4f5f5; }
+.periods button { border-radius: 10px; font-size: 16px; line-height: 19px; font-weight: 500; color: var(--gray); }
+.periods button:hover { color: var(--blue); }
+.periods button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+
+/* 실거래 목록 */
+.deals { width: 100%; margin-top: 7px; border-collapse: collapse; table-layout: fixed; text-align: center; color: var(--gray); }
+.deals th { height: 51px; font-size: 16px; line-height: 19px; font-weight: 400; }
+.deals td { height: 48px; border-top: 1px solid #e5e5e5; font-size: 18px; line-height: 21px; }
+.deals .deal-price { font-weight: 500; color: var(--ink); }
 
 #fold {
   position: absolute; left: var(--detail); top: 50%; width: 33px; height: 65px; transform: translateY(-50%);
@@ -290,6 +296,37 @@ dialog::backdrop { background: rgba(0, 0, 0, .3); }
 #popup-body .primary { width: 100%; height: 46px; margin-top: 18px; font-size: 17px; }
 #status { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: 85vw; padding: 12px 20px; border-radius: 8px; background: #1a1a1a; color: #fff; font-size: 15px; z-index: 20; pointer-events: none; }
 
+/* 로그인 팝업 */
+#login-dialog { width: min(598px, 92vw); padding: 25px 30px 26px 28px; box-shadow: none; }
+#login-dialog::backdrop { background: rgba(0, 0, 0, .2); }
+.login-head { display: flex; align-items: center; justify-content: space-between; }
+.login-head h2, .signup-form h1 { font-size: 28px; line-height: 33px; font-weight: 700; letter-spacing: -.04em; }
+.login-head button { height: 30px; }
+.login-head button:hover { color: var(--blue); }
+.login-fields { display: grid; gap: 15px; max-width: 521px; margin: 34px auto 0; }
+.field { display: block; width: 100%; height: 67px; padding: 0 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 18px; letter-spacing: -.04em; }
+.field::placeholder { color: #969696; opacity: 1; }
+.field:focus { outline: none; border-color: var(--blue); }
+.field[aria-invalid="true"] { border-color: #eb2525; }
+.field-error { font-size: 15px; line-height: 18px; color: #eb2525; }
+.login-foot { display: flex; justify-content: space-between; margin-top: 37px; font-size: 16px; line-height: 19px; letter-spacing: -.04em; color: var(--gray); }
+.login-foot a { font-weight: 500; color: var(--blue); text-decoration: underline; }
+
+/* 회원가입: 상단 바와 왼쪽 메뉴 없이 화면 전체를 씁니다. */
+main:has(> #signup) { inset: 0; }
+#signup { padding: 97px 20px 80px; letter-spacing: -.04em; }
+.signup-logo { display: block; width: fit-content; margin: 0 auto; }
+.signup-logo img { display: block; }
+.signup-form { width: 100%; max-width: 521px; margin: 43px auto 0; }
+.signup-fields { display: grid; gap: 15px; margin-top: 30px; }
+.signup-field { display: grid; gap: 12px; }
+.signup-field label { display: flex; gap: 12px; font-size: 21px; line-height: 25px; }
+.required { color: #eb2525; }
+.login-submit, .signup-submit { display: block; width: 100%; height: 65px; border-radius: 10px; background: #2f6bee; color: #fff; font-size: 21px; line-height: 25px; font-weight: 500; }
+.login-submit:hover, .signup-submit:hover { background: #2558c9; }
+.login-submit { max-width: 521px; margin: 25px auto 0; }
+.signup-submit { margin-top: 47px; }
+
 /* 1920px 미만 화면 */
 @media (max-width: 1500px) {
   .saved { grid-template-columns: 116px minmax(260px, 1fr) minmax(0, 1fr) 30px; }
@@ -314,7 +351,15 @@ dialog::backdrop { background: rgba(0, 0, 0, .3); }
   .sidebar { top: auto; bottom: 0; right: 0; width: auto; height: 60px; display: flex; border-right: 0; border-top: 1px solid var(--line); }
   .sidebar a { flex: 1; height: 60px; margin: 0; padding-top: 9px; gap: 4px; font-size: 13px; line-height: 16px; }
   main { bottom: 60px; }
-  .login { right: 16px; font-size: 15px; }
+  .login, .user { right: 16px; font-size: 15px; }
+  #login-dialog { padding: 20px; }
+  .login-fields { margin-top: 24px; }
+  .login-foot { margin-top: 24px; font-size: 15px; }
+  .field { height: 56px; }
+  #signup { padding: 40px 20px; }
+  .signup-field label { font-size: 17px; line-height: 21px; }
+  .login-submit, .signup-submit { height: 56px; font-size: 18px; }
+  .signup-submit { margin-top: 32px; }
   .map-tools { right: 14px; bottom: 140px; }
   #launch { right: 14px; bottom: 18px; width: 72px; height: 72px; z-index: 5; }
   #launch svg { width: 27px; height: 35px; }
@@ -327,9 +372,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .3); }
   .actions { left: auto; right: 22px; }
   #more { left: auto; right: 22px; }
   .listing-button { width: 100%; }
-  .periods { display: flex; justify-content: space-between; padding: 0 16px; }
-  .periods button, .periods button:nth-child(n) { position: static; width: auto; }
-  .chart { zoom: .82; margin-left: 20px; }
+  .chart { zoom: .74; margin-left: 12px; }
+  .periods { grid-template-columns: repeat(3, 1fr); width: auto; margin: 16px 14px 0; }
+  .deals td { font-size: 15px; }
   #fold { z-index: 7; }
   #fold[aria-expanded="true"] { left: auto; right: 0; border-radius: 7px 0 0 7px; border-left: 1px solid var(--line); border-right: 0; }
   #home:has(#chat:not([hidden])):has(#detail:not([hidden])) #detail { bottom: 50%; }
@@ -379,3 +424,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .3); }
   #status { bottom: 74px; }
 }
 @media (prefers-reduced-motion: reduce) { .unread-dot { animation: none; } .marker { transition: none; } }
+
+/* AI 예상 시세와의 차이: 저렴하면 파란색, 비싸면 빨간색 */
+.marker .m-rate { font-size: 17px; letter-spacing: -.02em; }
+.marker .m-rate.cheap, #insight strong.cheap { color: var(--blue); }
+.marker .m-rate.expensive, #insight strong.expensive { color: #e83131; }
+.marker .m-rate.same { color: var(--gray); }
+.match-side { width: 420px; max-width: 100%; }

@@ -5,7 +5,7 @@ import { useEffect, useReducer, useRef, useState, type PointerEvent } from "reac
 import MapTools from "./MapTools";
 import Marker from "./Marker";
 import { LEFT_PANEL, MOBILE_MAX, type MapProps } from "./types";
-import { homes } from "@/lib/homes";
+import { useMapHomes } from "@/lib/mapApi";
 
 // 지도 이미지는 피그마와 같이 main 기준 (-742, -87)에 2822×1357px로 배치됩니다.
 const ART = { left: -742, top: -87, width: 2822, height: 1357 };
@@ -52,6 +52,7 @@ function reducer(view: View, action: Action): View {
 /** 카카오 키가 없을 때 쓰는 지도 그림. 실제 좌표가 없어 단지를 눌러도 처음 위치로만 이동합니다. */
 export default function StaticMap({ focusKey, leftOpen, onSelect }: MapProps) {
   const [view, dispatch] = useReducer(reducer, { w: 0, h: 0, wide: true, zoom: 1, tx: 0, ty: 0 });
+  const homes = useMapHomes();
   const [dragging, setDragging] = useState(false);
   const [shownKey, setShownKey] = useState(focusKey);
   const container = useRef<HTMLDivElement>(null);

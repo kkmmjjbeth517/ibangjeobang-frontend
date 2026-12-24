@@ -6,14 +6,11 @@ import Answer from "./Answer";
 import { useApp } from "./AppProvider";
 import HomeLink from "./HomeLink";
 import Icon from "./Icon";
-import Listings, { listingCount } from "./Listings";
 import { recommendations } from "@/lib/consultations";
 import { addressOf, getHome } from "@/lib/homes";
 
 function Recommendation({ item }: { item: (typeof recommendations)[number] }) {
-  const { openPopup } = useApp();
   const home = getHome(item.id);
-  const count = listingCount(home);
   return (
     <article className="match">
       <div>
@@ -29,8 +26,7 @@ function Recommendation({ item }: { item: (typeof recommendations)[number] }) {
         <div className="match-side">
           <div className="match-price">최근 1개월 평균 실거래가<strong>{item.price}</strong></div>
           <div className="match-actions">
-            <HomeLink homeId={home.id} className="dark"><Icon name="pin" size={20} />지도에서 보기</HomeLink>
-            <button type="button" className="primary" onClick={() => openPopup(`${home.name} 매물 ${count}건`, <Listings home={home} />)}>매물 {count}건 확인</button>
+            <HomeLink homeId={home.id} className="dark" style={{ flex: 1 }}><Icon name="pin" size={20} />지도에서 보기</HomeLink>
           </div>
         </div>
       </div>

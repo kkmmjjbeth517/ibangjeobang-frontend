@@ -7,18 +7,19 @@ import ChatPanel from "./ChatPanel";
 import DetailPanel from "./DetailPanel";
 import Icon from "./Icon";
 import MapBackground from "./map/MapBackground";
-import { findHome, homes } from "@/lib/homes";
+import { homes } from "@/lib/homes";
+import { hasApi, useMapHome } from "@/lib/mapApi";
 
 /** 홈: 맨 뒤에 지도, 그 위에 단지 정보(왼쪽)와 챗봇(오른쪽). 보고 있는 단지는 주소의 ?home=단지id 로 정해집니다. */
 export default function HomeScreen() {
   const params = useSearchParams();
   const { homeRequest, openHome, setUnread, unread } = useApp();
-  const target = findHome(params.get("home")) ?? null;
+  const target = useMapHome(params.get("home"));
   const targetId = target?.id ?? null;
 
   const [chatOpen, setChatOpen] = useState(params.get("chat") === "1");
   const [detailOpen, setDetailOpen] = useState(!chatOpen);
-  const [chartMode, setChartMode] = useState(0);
+  const [chartMode, setChartMode] = useState(1); // 처음에는 5년
   const [seen, setSeen] = useState({ seq: homeRequest.seq, targetId });
 
   // 단지를 새로 열면(링크·말풍선·뒤로 가기) 정보 패널을 펼칩니다. 링크로 열었을 때는 챗봇을 닫습니다.
@@ -50,7 +51,7 @@ export default function HomeScreen() {
     <section id="home" aria-label="단지 지도">
       <MapBackground target={target} focusKey={focusKey} leftOpen={detailOpen} rightOpen={chatOpen} onSelect={select} />
 
-      <DetailPanel key={focusKey} home={target ?? homes[0]} open={detailOpen} chartMode={chartMode} onChartMode={setChartMode} onSelect={select} />
+      <DetailPanel key={focusKey} home={target ?? (hasApi ? null : homes[0])} open={detailOpen} chartMode={chartMode} onChartMode={setChartMode} onSelect={select} />
       <button
         type="button" id="fold" aria-controls="detail" aria-expanded={detailOpen}
         aria-label={detailOpen ? "단지 정보 접기" : "단지 정보 펼치기"} onClick={() => setDetailOpen(!detailOpen)}

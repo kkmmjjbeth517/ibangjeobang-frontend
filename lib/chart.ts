@@ -1,45 +1,68 @@
-// 시세 그래프 예시 데이터. '최근 3년'은 피그마 Vector 7(파랑)·Vector 6(회색) 경로를 그대로 사용합니다.
-type Point = [x: number, y: number];
+// 시세 그래프 예시 데이터. 2022~2026년 선은 피그마 Vector 7(파랑)·Vector 6(회색) 모양을 옮긴 것이고, 2022년 이전은 임의의 값입니다.
+// 백엔드가 준비되면 seriesA, seriesB를 [연도(소수), 3.3㎡당 만원] 목록으로 바꾸면 됩니다.
+type Point = [at: number, value: number];
 
-const designA: Point[] = [[0, 57], [20, 57], [33, 50], [45.5, 42.5], [57.5, 50], [76.5, 42.5], [90.5, 42.5], [101.5, 38], [113, 38], [119.5, 42.5], [130.5, 31], [143.5, 31], [153, 25], [168, 25], [174, 31], [181.5, 25], [193.5, 15], [205, 12], [221.5, 6], [232.5, 6], [239.5, 2], [248, 0]];
-const designB: Point[] = [[0, 51.5], [22.5, 47.5], [27, 45], [44, 47.5], [56, 38], [64, 39.5], [79, 35.5], [91.5, 39.5], [103.5, 35.5], [120, 39.5], [130, 35.5], [146, 35.5], [150, 30.5], [168.5, 29], [172.5, 26], [178.5, 24], [191, 8], [200, 8], [220.5, 0], [229, 3], [236, 0], [246.5, 0]];
+/** 가로선의 가격(만원)과 그래프 위에서의 y 위치(px) */
+export const axis = [
+  { label: "5천", value: 5000, y: 34 },
+  { label: "4천", value: 4000, y: 67 },
+  { label: "3천", value: 3000, y: 106 },
+  { label: "2천", value: 2000, y: 145 },
+];
+/** '거래량' 가로선의 y 위치(px) */
+export const baseline = 183;
+/** 가로선과 시세 선이 시작하는 x 위치와 너비(px) */
+export const plot = { left: 73.5, width: 289 };
 
-const move = (points: Point[], fn: (x: number, y: number) => Point) => points.map(([x, y]) => fn(x, y));
-const lineA = move(designA, (x, y) => [x, y + 10]);
-const lineB = move(designB, (x, y) => [x + 1, y + 31]);
-
-export const chartModes = [
-  { label: "최근 3년", years: [2024, 2025, 2026], startYear: 2024, stepMonths: 1, a: lineA, b: lineB },
-  {
-    label: "전체 기간", years: [2020, 2023, 2026], startYear: 2020, stepMonths: 3,
-    a: move(lineA, (x, y) => [x, Math.min(118, y + 34 - x / 7.3)]),
-    b: move(lineB, (x, y) => [x, Math.min(120, y + 30 - x / 8.3)]),
-  },
-  { label: "매매/전세", years: [2024, 2025, 2026], startYear: 2024, stepMonths: 1, a: lineA, b: move(lineA, (x, y) => [x, y + 44 + Math.sin(x / 19) * 3]) },
-  { label: "비교", years: [2024, 2025, 2026], startYear: 2024, stepMonths: 1, a: lineA, b: move(lineB, (x, y) => [x, y + 14 + Math.cos(x / 23) * 4]) },
+const seriesA: Point[] = [
+  [2018, 1540], [2018.6, 1610], [2019.2, 1590], [2019.9, 1760], [2020.5, 1900], [2021, 2090], [2021.5, 2240],
+  [2022, 2282], [2022.28, 2282], [2022.46, 2462], [2022.63, 2654], [2022.8, 2462], [2023.06, 2654], [2023.25, 2654], [2023.4, 2769], [2023.56, 2769], [2023.65, 2654], [2023.81, 2949], [2023.99, 2949], [2024.12, 3090], [2024.33, 3090], [2024.41, 2949], [2024.51, 3090], [2024.68, 3346], [2024.84, 3423], [2025.07, 3577], [2025.22, 3577], [2025.46, 3846], [2026, 4045],
+];
+const seriesB: Point[] = [
+  [2018, 1400], [2018.7, 1450], [2019.4, 1440], [2020.1, 1580], [2020.8, 1690], [2021.4, 1830],
+  [2022, 1885], [2022.33, 1987], [2022.39, 2051], [2022.63, 1987], [2022.8, 2231], [2022.91, 2192], [2023.11, 2295], [2023.29, 2192], [2023.45, 2295], [2023.68, 2192], [2023.82, 2295], [2024.04, 2295], [2024.1, 2423], [2024.35, 2462], [2024.41, 2538], [2024.49, 2590], [2024.66, 3000], [2024.79, 3000], [2025.07, 3205], [2025.19, 3128], [2025.29, 3205], [2025.67, 3500], [2026, 3500],
 ];
 
-function yAt(points: Point[], x: number) {
-  if (x <= points[0][0]) return points[0][1];
-  for (let i = 1; i < points.length; i++) {
-    const [x1, y1] = points[i];
-    if (x <= x1) {
-      const [x0, y0] = points[i - 1];
-      return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-    }
-  }
-  return points[points.length - 1][1];
+const end = 2026;
+export const chartModes = [
+  { label: "3년", from: 2024, years: [2024, 2025, 2026] },
+  { label: "5년", from: 2022, years: [2022, 2023, 2024, 2025, 2026] },
+  { label: "전체", from: 2018, years: [2018, 2020, 2022, 2024, 2026] },
+];
+
+export const xOf = (from: number, at: number) => plot.left + ((at - from) / (end - from)) * plot.width;
+
+/** 가격을 y 위치로. 가로선 사이는 일정한 비율로 나누고, 2천 아래는 같은 간격으로 이어 갑니다. */
+function yOf(value: number) {
+  const index = Math.min(axis.length - 2, Math.max(0, axis.findIndex((line) => value >= line.value) - 1));
+  const [top, bottom] = value < 2000 ? axis.slice(-2) : [axis[index], axis[index + 1]];
+  return top.y + ((top.value - value) / (top.value - bottom.value)) * (bottom.y - top.y);
 }
 
-// 기본 위치(2024.12)에서 피그마 툴팁 값 3,680만 / 3,402만이 나오도록 맞춘 환산식입니다.
-const toValue = (y: number) => Math.round(3680 - (y - 48) * 14.643);
+function valueAt(points: Point[], at: number) {
+  const next = points.findIndex(([time]) => time >= at);
+  if (next === 0) return points[0][1];
+  if (next === -1) return points[points.length - 1][1];
+  const [t0, v0] = points[next - 1];
+  const [t1, v1] = points[next];
+  return v0 + ((v1 - v0) * (at - t0)) / (t1 - t0);
+}
+
+function line(points: Point[], from: number) {
+  const visible: Point[] = [[from, valueAt(points, from)], ...points.filter(([at]) => at > from)];
+  return visible.map(([at, value]) => `${xOf(from, at).toFixed(1)},${yOf(value).toFixed(1)}`).join(" ");
+}
+
+export const linesOf = (modeIndex: number) => ({ a: line(seriesA, chartModes[modeIndex].from), b: line(seriesB, chartModes[modeIndex].from) });
+
+/** 그래프에서 고를 수 있는 마지막 달 번호 (0부터) */
+export const lastStep = (modeIndex: number) => (end - chartModes[modeIndex].from) * 12;
 
 export function readChart(modeIndex: number, step: number) {
-  const mode = chartModes[modeIndex];
-  const x = Math.min(248, (step + 1) * 8.875);
-  const ya = yAt(mode.a, x);
-  const yb = yAt(mode.b, x);
-  const month = step * mode.stepMonths;
-  const date = `${mode.startYear + Math.floor(month / 12)}.${String((month % 12) + 1).padStart(2, "0")}`;
-  return { x, ya, yb, date, valueA: toValue(ya), valueB: toValue(yb) };
+  const { from } = chartModes[modeIndex];
+  const at = from + step / 12;
+  const valueA = Math.round(valueAt(seriesA, at));
+  const valueB = Math.round(valueAt(seriesB, at));
+  const date = `${from + Math.floor(step / 12)}.${String((step % 12) + 1).padStart(2, "0")}`;
+  return { x: xOf(from, at), ya: yOf(valueA), yb: yOf(valueB), date, valueA, valueB };
 }

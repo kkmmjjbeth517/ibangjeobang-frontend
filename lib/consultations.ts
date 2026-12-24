@@ -38,7 +38,7 @@ export const initialConsultations: Consultation[] = [
     turns: [
       {
         q: "\"예산 15억~18억 원으로 마포나 여의도 출퇴근 편하고, 초등학생 자녀 한 명 있는 3인 가족 살기 좋\n은 30평대 아파트 추천해줘. 아이 안심통학이 가능하고 향후 5년 환금성 높은 대단지 위주로 검토해\n줘.\"",
-        a: "마포구 아현·공덕 생활권 및 신수·대흥동 일대 총 42개 단지 중, 초등통학 안정성(통학로 보행로 확보)과 \n5호선/공항철도 기반 여의도 15분 도달성을 충족하는 단지 3곳을 최종 매칭하였습니다. 현 기준 매매가 \n및 6개월 예측 시세를 종합 브리핑합니다.",
+        a: "마포구 아현·공덕 생활권 및 신수·대흥동 일대 총 42개 단지 중, 초등통학 안정성(통학로 보행로 확보)과 \n5호선/공항철도 기반 여의도 15분 도달성을 충족하는 단지 3곳을 최종 매칭하였습니다. 현 기준 실거래가 \n및 6개월 예측 시세를 종합 브리핑합니다.",
         ids: recommendationIds,
         report: true,
       },
@@ -78,7 +78,7 @@ export function respond(question: string): Turn {
     (home) => question.includes(home.name) || home.district.split(" ").some((part) => question.includes(part)),
   );
   if (question.includes("추천") && !matches.length) {
-    return { q: question, a: "예시 추천 단지 3곳입니다. 대화 기록에서 추천 사유와 매물을 비교해 보세요.", ids: recommendationIds, report: true };
+    return { q: question, a: "예시 추천 단지 3곳입니다. 대화 기록에서 추천 사유와 실거래가를 비교해 보세요.", ids: recommendationIds, report: true };
   }
   const options = matches.length ? matches : searchHomes(question);
   if (!options.length) {

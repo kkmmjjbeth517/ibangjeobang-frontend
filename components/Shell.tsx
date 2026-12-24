@@ -6,33 +6,50 @@ import { usePathname } from "next/navigation";
 import { useApp } from "./AppProvider";
 import HomeLink from "./HomeLink";
 import Icon from "./Icon";
+import { logout } from "@/lib/auth";
+
+/** 회원가입 화면에는 상단 바와 왼쪽 메뉴가 없습니다. */
+const isBare = (pathname: string) => pathname === "/signup";
 
 export function Topbar() {
-  const { openPopup } = useApp();
+  const pathname = usePathname();
+  const { user, setUser, notice, openLogin, openPopup, closePopup } = useApp();
+  if (isBare(pathname)) return null;
+
+  async function handleLogout() {
+    closePopup();
+    try {
+      await logout();
+      setUser(null);
+      notice("로그아웃했습니다.");
+    } catch (reason) {
+      notice(reason instanceof Error ? reason.message : "로그아웃하지 못했습니다. 다시 시도해 주세요.");
+    }
+  }
+
   return (
     <header className="topbar">
       <HomeLink homeId={null} className="brand">
         <Image src="/images/logo.svg" width={105} height={34} alt="이방저방" />
       </HomeLink>
-      <button
-        type="button"
-        id="login"
-        className="login"
-        onClick={() =>
-          openPopup("이방저방", <>
-            <p>현재는 로그인 없이 둘러볼 수 있는 시안입니다.</p>
-            <p>북마크는 이 브라우저에, 대화는 현재 탭에만 저장됩니다.</p>
-          </>)
-        }
-      >
-        로그인하세요
-      </button>
+      {user ? (
+        <button
+          type="button" className="user"
+          onClick={() => openPopup(`${user.name} 님`, <button type="button" className="primary" onClick={handleLogout}>로그아웃</button>)}
+        >
+          <Image src="/images/user.svg" width={34} height={34} alt="" />
+          {user.name} 님
+        </button>
+      ) : user === null && (
+        <button type="button" id="login" className="login" onClick={openLogin}>로그인하세요</button>
+      )}
     </header>
   );
 }
 
 export function Sidebar() {
   const pathname = usePathname();
+  if (isBare(pathname)) return null;
   const current = (path: string) => (pathname === path ? "page" : undefined);
   return (
     <nav className="sidebar" aria-label="주 메뉴">
